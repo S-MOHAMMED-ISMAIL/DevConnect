@@ -1,0 +1,2 @@
+# Server
+Express + TypeScript + Prisma/PostgreSQL. src/app.ts applies middleware and mounts REST routes; src/index.ts attaches the socket server and connects PostgreSQL. Protected endpoints use HTTP-only JWT cookies. Prisma schema and versioned SQL migrations define persistence. From root: copy server/.env.example to server/.env, configure JWT secret, run npm run db:generate, npm run db:migrate and npm run dev -w server. Seed only locally. See docs/API.md and docs/DEPLOYMENT.md.

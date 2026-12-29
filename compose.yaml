@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: devconnect
+      POSTGRES_PASSWORD: devconnect_local
+      POSTGRES_DB: devconnect
+    ports:
+      - "5432:5432"
+    volumes:
+      - devconnect_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devconnect -d devconnect"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  devconnect_data:

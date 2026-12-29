@@ -1,0 +1,14 @@
+import { z } from 'zod';
+const text=(max:number)=>z.string().trim().max(max);
+const required=(max:number)=>text(max).min(1);
+const webUrl=z.string().trim().max(500).refine(v=>{try{return ['http:','https:'].includes(new URL(v).protocol)}catch{return false}},'Must be a valid HTTP(S) URL.');
+const nullableUrl=z.union([webUrl,z.literal(''),z.null()]).transform(v=>v||null);
+export const registerSchema=z.object({name:required(80),username:z.string().trim().toLowerCase().regex(/^[a-z0-9_]{3,30}$/,'Use 3–30 lowercase letters, numbers or underscores.'),email:z.string().trim().toLowerCase().email().max(254),password:z.string().min(8).max(72).refine(v=>Buffer.byteLength(v,'utf8')<=72,'Password must fit in 72 UTF-8 bytes.')});
+export const loginSchema=z.object({email:z.string().trim().toLowerCase().email(),password:z.string().min(1).max(72)});
+export const normalizeSkill=(v:string)=>v.trim().replace(/\s+/g,' ').toLowerCase();
+export const profileSchema=z.object({name:required(80),headline:text(120),bio:text(1500),location:text(80),githubUrl:nullableUrl,websiteUrl:nullableUrl,skills:z.array(required(40)).max(20).transform(items=>Array.from(new Map(items.map(v=>[normalizeSkill(v),v.trim().replace(/\s+/g,' ')])).values()))});
+const tags=z.array(required(40)).max(12).transform(items=>Array.from(new Set(items)));
+export const projectSchema=z.object({title:required(100),description:required(2000),techStack:tags,repoUrl:nullableUrl,liveUrl:nullableUrl});
+export const postSchema=z.object({title:required(140),content:required(30000),tags});
+export const searchSchema=z.object({q:text(100).optional().default(''),skill:text(40).optional().default(''),location:text(80).optional().default(''),page:z.coerce.number().int().min(1).max(10000).default(1)});
+export const connectionPair=(a:string,b:string)=>[a,b].sort().join(':');

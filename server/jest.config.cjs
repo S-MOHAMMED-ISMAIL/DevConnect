@@ -1,0 +1,1 @@
+module.exports={preset:'ts-jest/presets/default-esm',testEnvironment:'node',extensionsToTreatAsEsm:['.ts'],transform:{'^.+\\.ts$':['ts-jest',{useESM:true,tsconfig:{...require('./tsconfig.json').compilerOptions,isolatedModules:true}}]},moduleNameMapper:{'^(\\.{1,2}/.*)\\.js$':'$1'},testMatch:['**/*.test.ts'],testTimeout:45000,setupFiles:['<rootDir>/test/setup.cjs']};

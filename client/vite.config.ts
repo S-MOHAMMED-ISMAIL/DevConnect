@@ -1,0 +1,3 @@
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
+export default defineConfig({plugins:[react()],server:{port:5173,host:'localhost',proxy:{'/api':{target:'http://localhost:4000',changeOrigin:true},'/socket.io':{target:'http://localhost:4000',ws:true}}},build:{rollupOptions:{output:{manualChunks(id){if(id.includes('/node_modules/highlight.js/')||id.includes('/node_modules/lowlight/'))return 'syntax';if(/node_modules\/(react-markdown|remark-|rehype-|micromark|mdast-|hast-|unist-|unified|vfile)/.test(id))return 'markdown';if(/node_modules\/(react|react-dom|react-router|scheduler)/.test(id))return 'react-vendor'}}}},test:{environment:'jsdom',include:['src/**/*.test.ts','src/**/*.test.tsx']}});

@@ -1,0 +1,2 @@
+# Client
+React 18 + Vite + Tailwind; TanStack Query for API state and Zustand for toast feedback. App.tsx defines protected routes and responsive shell; pages are in discovery, profile, blog, network, and auth. api.ts centralizes cookie-authenticated requests. From root: npm run build -w shared, npm run dev -w client, npm run test -w client, npm run build -w client. Set VITE_API_URL before building.
