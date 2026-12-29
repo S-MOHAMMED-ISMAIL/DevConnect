@@ -1,1 +1,1 @@
-{"installCommand":"npm ci","buildCommand":"npm run build -w shared && npm run build -w client","outputDirectory":"client/dist","rewrites":[{"source":"/((?!assets/).*)","destination":"/index.html"}]}
+{"installCommand": "npx --yes npm@11.21.3 ci --include=dev","buildCommand":"npm run build -w shared && npm run build -w client","outputDirectory":"client/dist","rewrites":[{"source":"/((?!assets/).*)","destination":"/index.html"}]}

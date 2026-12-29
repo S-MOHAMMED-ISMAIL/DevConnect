@@ -6,7 +6,7 @@ COPY shared/package.json shared/
 COPY server/package.json server/
 COPY client/package.json client/
 COPY server/prisma/schema.prisma server/prisma/schema.prisma
-RUN npm ci --include=dev
+RUN npm install -g npm@11.21.3 && npm ci --include=dev
 COPY shared/ shared/
 COPY server/ server/
 RUN npm run build -w shared && npm run build -w server
