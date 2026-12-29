@@ -2,14 +2,16 @@
 
 ```mermaid
 flowchart LR
-    A[React SPA] -->|REST and cookies| B[Express API]
+    A[React SPA - Vercel] -->|REST and cookies| B[Express API - Railway]
     A <-->|Socket.IO private rooms| B
-    B -->|Prisma ORM| C[(PostgreSQL)]
+    B -->|Prisma ORM| C[(Neon PostgreSQL)]
     B -->|OAuth code exchange| D[GitHub]
     B -->|Optimized WebP avatar| E[Cloudinary]
     A --> F[TanStack Query cache]
     A --> G[Zustand UI state]
 ```
+
+The deployed browser origin is https://dev-connect-xi-three.vercel.app. The public API origin is https://devconnectserver-production.up.railway.app. Local development continues to use a separate database.
 
 The API validates mutations and checks ownership. Social actions and notifications are committed together before the socket emits.
 

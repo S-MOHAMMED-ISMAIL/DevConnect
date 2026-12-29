@@ -4,6 +4,17 @@ A developer networking and portfolio platform for the Code A Nova full-stack int
 
 DevConnect combines developer profiles, project portfolios, Markdown articles, searchable skills/location, connection requests, skill endorsements and persistent real-time notifications in a responsive React workspace.
 
+## Live deployment
+
+- Frontend: [DevConnect](https://dev-connect-xi-three.vercel.app)
+- API health: [Railway health endpoint](https://devconnectserver-production.up.railway.app/api/health)
+- Repository: [S-MOHAMMED-ISMAIL/DevConnect](https://github.com/S-MOHAMMED-ISMAIL/DevConnect)
+- Database: Neon PostgreSQL; media: Cloudinary; authentication: GitHub OAuth and email/password.
+
+The deployment uses Vercel Hobby, Railway Free, Neon Free and Cloudinary Free for a non-commercial internship demonstration. No paid hosting subscription was activated. Service availability depends on free usage allowances, idle sleep and provider policies.
+
+**Verification (29 December 2026):** 35 automated tests passed locally (28 backend, 7 frontend), the production build passed, and npm audit reported zero vulnerabilities after dependency updates. The live API health and GitHub sign-in were confirmed; the project owner reported successful completion of the remaining live smoke checklist. See [test report](docs/TEST_REPORT.md) for the evidence and limitations.
+
 ## Stack
 React 18, Vite, Tailwind CSS, TypeScript, TanStack Query, Zustand, Express, Prisma, PostgreSQL, JWT in HTTP-only cookies, bcrypt, GitHub OAuth, Cloudinary, Sharp, Multer, Socket.IO, Jest and Vitest.
 
@@ -16,9 +27,9 @@ React 18, Vite, Tailwind CSS, TypeScript, TanStack Query, Zustand, Express, Pris
 - Dockerfile, vercel.json — deployment configuration.
 
 ## Local setup (Windows PowerShell)
-Prerequisites: Node.js 22 LTS (Node 24 also supported), npm, Git, Docker Desktop OR installed PostgreSQL. Run the following from the extracted DevConnect folder.
+Prerequisites: Node.js 22.20.0 or a compatible supported Node.js release, npm, Git, Docker Desktop OR installed PostgreSQL. Use npm 11.21.3 as pinned in the deployment configuration to preserve the verified dependency overrides. Run the following from the extracted DevConnect folder.
 
-    npm ci
+    npx --yes npm@11.21.3 ci --include=dev
     Copy-Item server/.env.example server/.env
     Copy-Item client/.env.example client/.env
     node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
@@ -49,6 +60,7 @@ Choose unique names if those are already taken. Set DATABASE_URL in server/.env 
 
     npm run build
     npm test
+    npm audit
 
 The default tests run backend unit and frontend component tests. Database integration tests are opt-in and require a separate test database. With Docker:
 
@@ -74,6 +86,7 @@ The password-authenticated application starts without GitHub or Cloudinary crede
 - [Deployment instructions](docs/DEPLOYMENT.md)
 - [7-minute demo walkthrough](docs/DEMO.md)
 - [Test report](docs/TEST_REPORT.md)
+- [Submission checklist and live links](docs/SUBMISSION.md)
 
 ## GitHub publishing
 Create an empty repository named devconnect under your GitHub account. From the project root:
@@ -88,4 +101,4 @@ Create an empty repository named devconnect under your GitHub account. From the 
 Check that server/.env and client/.env are ignored before pushing. Never commit secrets.
 
 ## Scope notes
-Profiles, projects and articles are visible to authenticated members. Endorsements persist historically after connection removal, but new endorsements require an accepted connection. Password reset and email verification for local accounts are not specified in the brief; add them before public launch, along with monitoring and abuse controls. GitHub requires a verified primary email and does not automatically link an existing password account. A shared Socket.IO adapter is required for horizontal scaling. Hosted deployment, OAuth and Cloudinary live verification are pending external account configuration.
+Profiles, projects and articles are visible to authenticated members. Endorsements persist historically after connection removal, but new endorsements require an accepted connection. Password reset and email verification for local accounts are not specified in the brief; add them before public launch, along with monitoring and abuse controls. GitHub requires a verified primary email and does not automatically link an existing password account. A shared Socket.IO adapter is required for horizontal scaling. The hosted deployment is active as of 29 December 2026. GitHub OAuth and Cloudinary are configured; the project owner confirmed the live feature checklist. The component uses cross-site session cookies on the two free hosting domains; strict third-party-cookie settings can still affect sessions, and a common-site production architecture is a follow-up. Free plans may sleep or suspend service after limits are reached. Prisma 6.19.0 uses scoped overrides for vulnerable transitive dependencies; the patched dependency tree passed the local tests and npm audit, but a planned migration to a supported newer Prisma major remains recommended. This is an internship demonstration, not an independently audited production service.

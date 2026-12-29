@@ -1,5 +1,5 @@
 # REST API
-Base http://localhost:4000/api; all non-redirect responses use {success, data, message}. Example success: {"success":true,"data":{},"message":"OK"}. Failure: {"success":false,"data":null,"message":"Description"}. Browser requests use credentials: include, sending the HTTP-only devconnect_session cookie.
+Base URLs: production https://devconnectserver-production.up.railway.app/api and local http://localhost:4000/api. all non-redirect responses use {success, data, message}. Example success: {"success":true,"data":{},"message":"OK"}. Failure: {"success":false,"data":null,"message":"Description"}. Browser requests use credentials: include, sending the HTTP-only devconnect_session cookie.
 
 ## Public endpoints
 | Method | Route | Request / result |
